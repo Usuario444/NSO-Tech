@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de control | NSO-Tech</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="/js/navegacion.js"></script>
+  <script type="module" src="/js/index.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <div class="aplicacion">
+    <aside class="lateral">
+      <a class="marca" href="/panel.html"><span class="marca-simbolo" aria-hidden="true">N</span> NSO-Tech</a>
+      <nav id="principal" aria-label="Principal"></nav>
+      <button id="salir" type="button" class="salir">Cerrar sesión</button>
+    </aside>
+    <main id="contenido">
+    <header class="encabezado">
+      <div><h1>Panel de control</h1><p>Actividad reciente del comercio.</p></div>
+      <a class="boton primario" href="/pedidos.html">Registrar pedido</a>
+    </header>
+    <p class="estado" role="status" id="estado">Cargando actividad…</p>
+    <dl class="indicadores" aria-label="Indicadores del comercio">
+      <div><dt>Clientes</dt><dd id="total-clientes">–</dd></div>
+      <div><dt>Productos</dt><dd id="total-productos">–</dd></div>
+      <div><dt>Pedidos</dt><dd id="total-pedidos">–</dd></div>
+      <div><dt>Ventas acumuladas</dt><dd id="total-ventas">–</dd></div>
+    </dl>
+    <section class="panel" aria-labelledby="actividad-titulo">
+      <header class="panel-cabecera"><h2 id="actividad-titulo">Pedidos recientes</h2><a href="/pedidos.html">Ver pedidos</a></header>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th class="numero">Total</th></tr></thead>
+          <tbody id="actividad"></tbody>
+        </table>
+      </div>
+      <p class="vacio" id="actividad-vacia" hidden>Aún no se han registrado pedidos.</p>
+    </section>
+    </main>
+  </div>
+</body>
+</html>

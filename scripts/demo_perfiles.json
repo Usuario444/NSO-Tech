@@ -1,0 +1,15 @@
+[
+  {
+    "id_cliente": { "$numberInt": "1" },
+    "comentarios": [
+      { "texto": "La mochila llegó antes de la fecha prevista.", "fecha": { "$date": "2026-10-13T14:30:00Z" } },
+      { "texto": "Me gustaría recibir el enlace de seguimiento por correo.", "fecha": { "$date": "2026-10-22T16:15:00Z" } }
+    ],
+    "preferencias": { "idioma": "ES", "metodo_pago": "Tarjeta", "notificaciones": true }
+  },
+  {
+    "id_cliente": { "$numberInt": "2" },
+    "comentarios": [],
+    "preferencias": { "idioma": "ES", "metodo_pago": "Transferencia", "notificaciones": false }
+  }
+]

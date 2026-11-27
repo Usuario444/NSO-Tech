@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos | NSO-Tech</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/navegacion.js"></script>
+  <script type="module" src="/js/productos.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <div class="aplicacion">
+    <aside class="lateral">
+      <a class="marca" href="/panel.html"><span class="marca-simbolo" aria-hidden="true">N</span> NSO-Tech</a>
+      <nav id="principal" aria-label="Principal"></nav>
+      <button id="salir" type="button" class="salir">Cerrar sesión</button>
+    </aside>
+    <main id="contenido">
+      <header class="encabezado">
+        <div><h1>Productos</h1><p>Administra los productos y sus precios para nuevas compras.</p></div>
+        <a class="boton" href="/pedidos.html">Ir a pedidos</a>
+      </header>
+      <p class="estado" role="status" id="estado">Cargando productos…</p>
+      <div class="columnas">
+        <section class="panel formulario" aria-labelledby="producto-titulo">
+          <h2 id="producto-titulo">Agregar producto</h2>
+          <form id="producto-form">
+            <label>Nombre<input name="nombre" required maxlength="100" pattern="[^\p{Cc}]*\p{L}[^\p{Cc}]*"
+                title="Incluye al menos una letra en el nombre del producto."></label>
+            <label>Precio en soles<input name="precio" type="number" min="0" max="99999999.99" step="0.01" required></label>
+            <p class="opcional">Los cambios de precio se aplican a los próximos pedidos.</p>
+            <div class="acciones">
+              <button class="primario" type="submit">Guardar producto</button>
+              <button id="cancelar-producto" type="button" hidden>Cancelar edición</button>
+            </div>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="catalogo">
+          <header class="panel-cabecera"><h2 id="catalogo">Lista de productos</h2></header>
+          <div class="tabla-scroll">
+            <table><thead><tr><th>Producto</th><th class="numero">Precio</th><th>Acciones</th></tr></thead><tbody id="productos"></tbody></table>
+          </div>
+          <p class="vacio" id="productos-vacio" hidden>Aún no hay productos.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos | NSO-Tech</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/navegacion.js"></script>
+  <script type="module" src="/js/pedidos.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <div class="aplicacion">
+    <aside class="lateral">
+      <a class="marca" href="/panel.html"><span class="marca-simbolo" aria-hidden="true">N</span> NSO-Tech</a>
+      <nav id="principal" aria-label="Principal"></nav>
+      <button id="salir" type="button" class="salir">Cerrar sesión</button>
+    </aside>
+    <main id="contenido">
+      <header class="encabezado">
+        <div><h1>Pedidos</h1><p>Registra una compra y revisa su historial.</p></div>
+        <a class="boton" href="/productos.html">Administrar productos</a>
+      </header>
+      <p class="estado" role="status" id="estado">Cargando pedidos…</p>
+      <div class="columnas columnas-pedidos">
+        <section class="panel formulario" aria-labelledby="pedido-titulo">
+          <h2 id="pedido-titulo">Registrar pedido</h2>
+          <form id="pedido-form">
+            <div>
+              <label>Buscar cliente
+                <input id="buscar-cliente" type="search" placeholder="Nombre o correo" autocomplete="off"
+                    aria-controls="cliente" disabled>
+              </label>
+              <label>Cliente<select name="idCliente" id="cliente" aria-describedby="coincidencias-clientes" required></select></label>
+              <p class="ayuda" id="coincidencias-clientes" role="status"></p>
+            </div>
+            <fieldset><legend>Productos de la compra</legend><div id="lineas"></div></fieldset>
+            <button id="agregar-linea" type="button">Agregar producto</button>
+            <p class="total"><span>Total estimado</span><output id="estimado">S/ 0.00</output></p>
+            <p class="vacio" id="pedido-ayuda" hidden></p>
+            <button class="primario" type="submit">Guardar pedido</button>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="historial">
+          <header class="panel-cabecera"><h2 id="historial">Historial</h2></header>
+          <div class="lista" id="pedidos"></div>
+          <p class="vacio" id="pedidos-vacio" hidden>Aún no hay pedidos.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultas y reportes | NSO-Tech</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/navegacion.js"></script>
+  <script type="module" src="/js/integracion.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <div class="aplicacion">
+    <aside class="lateral">
+      <a class="marca" href="/panel.html"><span class="marca-simbolo" aria-hidden="true">N</span> NSO-Tech</a>
+      <nav id="principal" aria-label="Principal"></nav>
+      <button id="salir" type="button" class="salir">Cerrar sesión</button>
+    </aside>
+    <main id="contenido">
+    <header class="encabezado">
+      <div><h1>Consultas y reportes</h1><p>Consulta las compras, comentarios y preferencias de un cliente.</p></div>
+    </header>
+    <form id="consulta" class="panel selector">
+      <label>Cliente<select id="cliente" name="idCliente" required></select></label>
+      <button class="primario" type="submit">Ver información</button>
+    </form>
+    <p class="estado" role="status" id="estado">Cargando clientes…</p>
+    <section id="resultado" aria-labelledby="cliente-nombre" hidden>
+      <header class="perfil-cabecera">
+        <div><h2 id="cliente-nombre"></h2><p id="cliente-datos"></p></div>
+        <a class="boton" id="ver-comentarios" href="/feedback.html">Ver comentarios</a>
+      </header>
+      <div class="columnas fuentes">
+        <section class="panel" aria-labelledby="compras-titulo">
+          <header class="panel-cabecera"><h3 id="compras-titulo">Historial de compras</h3><strong id="historico" class="numero"></strong></header>
+          <div class="lista" id="compras"></div>
+        </section>
+        <section class="panel" aria-labelledby="perfil-titulo">
+          <header class="panel-cabecera"><h3 id="perfil-titulo">Perfil del cliente</h3></header>
+          <div class="perfil-cuerpo">
+            <p id="perfil-vacio" class="vacio" hidden>Este cliente todavía no tiene comentarios ni preferencias.</p>
+            <dl id="preferencias" class="datos"></dl>
+            <h4 id="tit-comentarios">Comentarios</h4><div id="comentarios"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+    </main>
+  </div>
+</body>
+</html>

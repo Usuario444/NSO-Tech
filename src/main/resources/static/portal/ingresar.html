@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso de clientes | NSO-Tech</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/login.js"></script>
+</head>
+<body class="pagina-login">
+  <main class="login">
+    <div class="marca"><span class="marca-simbolo" aria-hidden="true">N</span> NSO-Tech</div>
+    <h1>Acceso de clientes</h1>
+    <p class="estado" role="status" id="estado"></p>
+    <form id="login-form" method="post" action="/login">
+      <input type="hidden" name="portal" value="cliente">
+      <label>Correo electrónico<input name="username" type="email" autocomplete="username" required></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primario" type="submit" disabled>Iniciar sesión</button>
+    </form>
+    <a class="login-volver" href="/cliente">Volver a la portada</a>
+  </main>
+</body>
+</html>

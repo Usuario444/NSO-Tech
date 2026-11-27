@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultar clientes | NSO-Tech</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/navegacion.js"></script>
+  <script type="module" src="/js/clientes.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <div class="aplicacion">
+    <aside class="lateral">
+      <a class="marca" href="/panel.html"><span class="marca-simbolo" aria-hidden="true">N</span> NSO-Tech</a>
+      <nav id="principal" aria-label="Principal"></nav>
+      <button id="salir" type="button" class="salir">Cerrar sesión</button>
+    </aside>
+    <main id="contenido">
+      <header class="encabezado">
+        <div><h1>Consultar clientes</h1><p>Busca y consulta los clientes registrados.</p></div>
+        <a class="boton primario" href="/cliente-nuevo.html">Registrar cliente</a>
+      </header>
+      <p class="estado" role="status" id="estado">Cargando clientes…</p>
+      <section class="panel" aria-labelledby="directorio">
+        <header class="panel-cabecera"><h2 id="directorio">Directorio</h2><label class="filtro"><span class="sr">Buscar clientes</span><input type="search" id="buscar" placeholder="Buscar por nombre o correo"></label></header>
+        <div class="tabla-scroll">
+          <table><thead><tr><th>Cliente</th><th>Contacto</th><th>Operaciones</th></tr></thead><tbody id="clientes"></tbody></table>
+        </div>
+        <p class="vacio" id="clientes-vacio" hidden>No hay clientes que coincidan.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

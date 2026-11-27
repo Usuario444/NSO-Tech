@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comentarios | NSO-Tech</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/navegacion.js"></script>
+  <script type="module" src="/js/feedback.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <div class="aplicacion">
+    <aside class="lateral">
+      <a class="marca" href="/panel.html"><span class="marca-simbolo" aria-hidden="true">N</span> NSO-Tech</a>
+      <nav id="principal" aria-label="Principal"></nav>
+      <button id="salir" type="button" class="salir">Cerrar sesión</button>
+    </aside>
+    <main id="contenido">
+    <header class="encabezado">
+      <h1>Comentarios</h1>
+    </header>
+    <section class="panel selector"><label>Cliente<select id="cliente"></select></label><a id="ver-integrado" class="boton" href="/consulta-integrada.html" hidden>Ver historial y perfil</a></section>
+    <p class="estado" role="status" id="estado">Cargando clientes…</p>
+    <div class="columnas fuentes" id="perfil" hidden>
+      <section class="panel" aria-labelledby="comentarios-titulo">
+        <header class="panel-cabecera"><h2 id="comentarios-titulo">Comentarios del cliente</h2></header>
+        <div class="perfil-cuerpo" id="comentarios"></div>
+      </section>
+      <section class="panel" aria-labelledby="preferencias-titulo">
+        <header class="panel-cabecera"><h2 id="preferencias-titulo">Preferencias</h2></header>
+        <div class="perfil-cuerpo">
+          <dl id="preferencias" class="datos" hidden></dl>
+          <p id="preferencias-vacio" class="vacio" hidden>Aún no hay preferencias registradas.</p>
+        </div>
+      </section>
+    </div>
+    </main>
+  </div>
+</body>
+</html>
