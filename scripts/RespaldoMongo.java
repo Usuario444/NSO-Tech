@@ -30,7 +30,14 @@ class RespaldoMongo {
                 if (!base.startsWith("ecommerce_restore") || perfiles.find().first() != null) {
                     throw new IllegalArgumentException("Usa una base ecommerce_restore vacía.");
                 }
-                restaurar(perfiles, archivo);
+                System.err.println("Restauración de laboratorio sin transacción: un fallo puede dejar datos parciales; usa un destino descartable.");
+                try {
+                    restaurar(perfiles, archivo);
+                } catch (Exception error) {
+                    System.err.println("Restauración incompleta o incierta. No reintentes sobre esta base: verifica y descarta el destino de laboratorio.");
+                    throw new IllegalStateException("No se completó la restauración de laboratorio ("
+                            + error.getClass().getSimpleName() + ").");
+                }
             }
         }
     }

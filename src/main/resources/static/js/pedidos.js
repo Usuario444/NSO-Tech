@@ -1,127 +1,83 @@
-import {
-  acceso, detallePedido, enviar, estado, moneda, mostrarError, nodo, porId, seleccionarCliente
-} from './api.js';
+import { acceso, detallePedido, estado, mostrarError, nodo, porId } from './api.js';
+import { paginacion } from './paginacion.js';
 
-const formulario = porId('pedido-form');
-const buscadorCliente = porId('buscar-cliente');
-const selectorCliente = porId('cliente');
-const coincidencias = porId('coincidencias-clientes');
-const lineas = porId('lineas');
+const actualizarPaginacion = paginacion(cargar);
+const formulario = porId('filtros');
+const campoId = porId('id-cliente');
 const lista = porId('pedidos');
-let clientes = [];
-let catalogo = [];
+const panel = lista.closest('.panel');
+const cabecera = panel.querySelector('.panel-cabecera');
+const insignia = nodo('span', { class: 'insignia-filtro', hidden: '' });
+const limpiar = nodo('button', { type: 'button', class: 'boton-limpiar', hidden: '' }, 'Ver todos');
+cabecera.append(insignia);
+formulario.append(limpiar);
 
-function normalizarBusqueda(texto) {
-  return texto.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es-PE').trim();
+let idCliente = new URLSearchParams(location.search).get('idCliente') || '';
+let consulta;
+campoId.value = idCliente;
+
+function actualizarEstadoFiltro(total) {
+  const activo = Boolean(idCliente);
+  cabecera.classList.toggle('filtro-activo', activo);
+  limpiar.hidden = !activo;
+  insignia.hidden = !activo;
+  insignia.textContent = activo ? `Cliente #${idCliente} · ${total} pedido${total === 1 ? '' : 's'}` : '';
 }
 
-function filtrarClientes() {
-  const consulta = normalizarBusqueda(buscadorCliente.value);
-  const encontrados = consulta ? clientes.filter(({ nombre, email }) =>
-    normalizarBusqueda(nombre).includes(consulta) || normalizarBusqueda(email).includes(consulta)) : clientes;
-  seleccionarCliente(selectorCliente, encontrados, selectorCliente.value);
-  coincidencias.textContent = !consulta ? ''
-    : encontrados.length === 0 ? 'No se encontraron clientes.'
-      : encontrados.length === 1 ? '1 cliente encontrado.' : encontrados.length + ' clientes encontrados.';
-}
-
-function seleccionarProducto(select, id) {
-  select.replaceChildren(nodo('option', { value: '' }, 'Elige un producto'),
-    ...catalogo.map(({ idProducto, nombre }) => nodo('option', { value: idProducto }, nombre)));
-  select.value = id;
-}
-
-function estimar() {
-  const precios = new Map(catalogo.map((producto) => [String(producto.idProducto), producto.precio]));
-  let total = 0;
-  for (const linea of lineas.children) {
-    const precio = Math.round(Number(precios.get(linea.querySelector('select').value) || 0) * 100);
-    const cantidad = Number(linea.querySelector('input').value) || 0;
-    const subtotal = precio * cantidad;
-    linea.querySelector('output').value = moneda(subtotal / 100);
-    total += subtotal;
+async function cargar(pagina = 0) {
+  consulta?.abort();
+  consulta = new AbortController();
+  const control = consulta;
+  const parametros = new URLSearchParams({ pagina });
+  if (idCliente) parametros.set('idCliente', idCliente);
+  panel.setAttribute('aria-busy', 'true');
+  estado(idCliente ? `Buscando pedidos del cliente #${idCliente}…` : 'Cargando pedidos…');
+  try {
+    const resultado = await acceso('/api/pedidos?' + parametros, { signal: control.signal });
+    if (control !== consulta) return;
+    lista.replaceChildren(...(resultado.elementos.length
+      ? resultado.elementos.map((pedido) => detallePedido(pedido, 'Cliente #' + pedido.idCliente))
+      : [nodo('p', { class: 'vacio' }, idCliente ? 'Este cliente aún no tiene pedidos.' : 'No hay pedidos registrados.')]));
+    actualizarPaginacion(resultado);
+    actualizarEstadoFiltro(resultado.total);
+    estado();
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    if (error.estado === 404 && idCliente) {
+      lista.replaceChildren(nodo('p', { class: 'vacio' }, `No existe un cliente con ID #${idCliente}.`));
+      actualizarPaginacion({ pagina: 0, paginas: 1, total: 0 });
+      cabecera.classList.remove('filtro-activo');
+      insignia.hidden = true;
+      insignia.textContent = '';
+      limpiar.hidden = false;
+      estado(`El cliente #${idCliente} no existe.`, 'error');
+      return;
+    }
+    limpiar.hidden = !idCliente;
+    mostrarError(error);
+  } finally {
+    if (control === consulta) panel.removeAttribute('aria-busy');
   }
-  porId('estimado').value = moneda(total / 100);
 }
 
-function agregarLinea(enfocar = false) {
-  const select = nodo('select', { required: '', 'aria-label': 'Producto' });
-  seleccionarProducto(select, '');
-  const cantidad = nodo('input', { type: 'number', min: '1', max: '2147483647', step: '1', value: '1', required: '',
-    'aria-label': 'Cantidad' });
-  const quitar = nodo('button', { type: 'button', 'aria-label': 'Quitar este producto' }, 'Quitar');
-  const fila = nodo('div', { class: 'linea' },
-    nodo('label', {}, 'Producto', select),
-    nodo('label', {}, 'Cantidad', cantidad),
-    nodo('div', { class: 'linea-acciones' }, nodo('output'), quitar));
-  quitar.addEventListener('click', () => {
-    fila.remove();
-    if (lineas.children.length === 0) agregarLinea();
-    porId('agregar-linea').disabled = false;
-    porId('agregar-linea').focus();
-    estimar();
-  });
-  lineas.append(fila);
-  porId('agregar-linea').disabled = lineas.children.length >= 50;
-  if (enfocar) select.focus();
-  estimar();
+function limpiarFiltro() {
+  idCliente = '';
+  campoId.value = '';
+  campoId.focus();
+  cargar();
 }
-
-async function cargarPedidos() {
-  const pedidos = await acceso('/api/pedidos');
-  lista.replaceChildren(...pedidos.map((pedido) => detallePedido(pedido)));
-  porId('pedidos-vacio').hidden = pedidos.length > 0;
-}
-
-porId('agregar-linea').addEventListener('click', () => agregarLinea(true));
-lineas.addEventListener('input', estimar);
-buscadorCliente.addEventListener('input', filtrarClientes);
-buscadorCliente.addEventListener('keydown', (evento) => {
-  if (evento.key === 'Enter' && !evento.isComposing) {
-    evento.preventDefault();
-    selectorCliente.focus();
-  }
-});
 
 formulario.addEventListener('submit', (evento) => {
   evento.preventDefault();
-  enviar(formulario, async () => {
-    const idCliente = Number(selectorCliente.value);
-    const detalles = Array.from(lineas.children, (linea) => ({
-      idProducto: Number(linea.querySelector('select').value),
-      cantidad: Number(linea.querySelector('input').value)
-    }));
-    const pedido = await acceso('/api/pedidos', { metodo: 'POST', datos: { idCliente, detalles } });
-    lineas.replaceChildren();
-    agregarLinea();
-    await cargarPedidos();
-    estado('Pedido guardado por ' + moneda(pedido.total) + '.', 'exito');
-  });
+  idCliente = campoId.value.trim();
+  cargar();
 });
-
-try {
-  const [clientesRegistrados, productos] = await Promise.all([
-    acceso('/api/clientes'),
-    acceso('/api/productos')
-  ]);
-  catalogo = productos;
-  clientes = clientesRegistrados;
-  filtrarClientes();
-  buscadorCliente.disabled = clientes.length === 0;
-  await cargarPedidos();
-  agregarLinea();
-
-  const falta = [];
-  if (!clientes.length) falta.push('Registra un cliente');
-  if (!productos.length) falta.push('agrega un producto');
-  if (falta.length) {
-    porId('pedido-ayuda').textContent = falta.join(' y ') + ' para poder crear un pedido.';
-    porId('pedido-ayuda').hidden = false;
-    formulario.querySelector('button[type="submit"]').disabled = true;
-    porId('agregar-linea').disabled = !productos.length;
+campoId.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape' && (campoId.value || idCliente)) {
+    evento.preventDefault();
+    limpiarFiltro();
   }
-  estado();
-} catch (error) {
-  mostrarError(error);
-  formulario.querySelector('button[type="submit"]').disabled = true;
-}
+});
+limpiar.addEventListener('click', limpiarFiltro);
+
+await cargar();

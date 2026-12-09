@@ -19,15 +19,19 @@
     <main id="contenido">
       <header class="encabezado">
         <div><h1>Consultar clientes</h1><p>Busca y consulta los clientes registrados.</p></div>
-        <a class="boton primario" href="/cliente-nuevo.html">Registrar cliente</a>
       </header>
       <p class="estado" role="status" id="estado">Cargando clientes…</p>
       <section class="panel" aria-labelledby="directorio">
-        <header class="panel-cabecera"><h2 id="directorio">Directorio</h2><label class="filtro"><span class="sr">Buscar clientes</span><input type="search" id="buscar" placeholder="Buscar por nombre o correo"></label></header>
+        <header class="panel-cabecera"><h2 id="directorio">Directorio</h2><label class="filtro"><span class="sr">Buscar clientes</span><input type="search" id="buscar" maxlength="120" placeholder="Buscar por ID, nombre o correo"></label></header>
         <div class="tabla-scroll">
-          <table><thead><tr><th>Cliente</th><th>Contacto</th><th>Operaciones</th></tr></thead><tbody id="clientes"></tbody></table>
+          <table><thead><tr><th>Cliente</th><th>Contacto</th><th>Ficha</th></tr></thead><tbody id="clientes"></tbody></table>
         </div>
         <p class="vacio" id="clientes-vacio" hidden>No hay clientes que coincidan.</p>
+        <nav class="acciones perfil-cuerpo" id="paginacion" aria-label="Paginación" hidden>
+          <button type="button" id="anterior">Anterior</button>
+          <span id="pagina-actual" aria-live="polite"></span>
+          <button type="button" id="siguiente">Siguiente</button>
+        </nav>
       </section>
     </main>
   </div>

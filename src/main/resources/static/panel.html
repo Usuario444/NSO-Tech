@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="./css/styles.css">
   <script type="module" src="/js/navegacion.js"></script>
   <script type="module" src="/js/index.js"></script>
+  <script type="module" src="/js/respaldos.js"></script>
 </head>
 <body>
   <a class="salto" href="#contenido">Ir al contenido</a>
@@ -19,7 +20,6 @@
     <main id="contenido">
     <header class="encabezado">
       <div><h1>Panel de control</h1><p>Actividad reciente del comercio.</p></div>
-      <a class="boton primario" href="/pedidos.html">Registrar pedido</a>
     </header>
     <p class="estado" role="status" id="estado">Cargando actividad…</p>
     <dl class="indicadores" aria-label="Indicadores del comercio">
@@ -37,6 +37,31 @@
         </table>
       </div>
       <p class="vacio" id="actividad-vacia" hidden>Aún no se han registrado pedidos.</p>
+    </section>
+    <section class="panel respaldos" aria-labelledby="respaldos-titulo">
+      <header class="panel-cabecera"><h2 id="respaldos-titulo">Respaldo y restauración</h2></header>
+      <div class="respaldo-acciones">
+        <div>
+          <h3>Respaldo completo</h3>
+          <p class="ayuda">Descarga un ZIP con las tablas y datos de PostgreSQL y los perfiles de MongoDB.</p>
+          <button type="button" class="primario" id="exportar-respaldo" disabled>Generar respaldo completo</button>
+        </div>
+        <form id="restaurar-respaldo">
+          <div>
+            <h3>Restauración</h3>
+            <p class="ayuda" id="destino-respaldo">Recupera el ZIP en Supabase y Atlas cuando ambos destinos están vacíos.</p>
+          </div>
+          <label>Archivo de respaldo ZIP
+            <input type="file" name="archivo" accept=".zip,application/zip" aria-describedby="destino-respaldo" required disabled>
+          </label>
+          <button type="submit" id="restaurar-nube" disabled>Restaurar en Supabase y Atlas</button>
+        </form>
+      </div>
+      <p id="estado-respaldos" class="estado perfil-cuerpo" role="status"></p>
+      <div id="resultado-respaldo" class="perfil-cuerpo" hidden>
+        <p>Destino <strong id="base-restaurada"></strong></p>
+        <dl class="datos" id="conteos-respaldo"></dl>
+      </div>
     </section>
     </main>
   </div>

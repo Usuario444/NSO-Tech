@@ -10,8 +10,4 @@ public class PortadaController {
         return "forward:/index.html";
     }
 
-    @GetMapping("/cliente")
-    public String cliente() {
-        return "forward:/portal/index.html";
-    }
 }

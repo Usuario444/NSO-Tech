@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Comentarios | NSO-Tech</title>
+  <title>Comentarios y preferencias | NSO-Tech</title>
   <link rel="stylesheet" href="/css/styles.css">
   <script type="module" src="/js/navegacion.js"></script>
   <script type="module" src="/js/feedback.js"></script>
@@ -18,20 +18,34 @@
     </aside>
     <main id="contenido">
     <header class="encabezado">
-      <h1>Comentarios</h1>
+      <h1>Comentarios y preferencias</h1>
     </header>
-    <section class="panel selector"><label>Cliente<select id="cliente"></select></label><a id="ver-integrado" class="boton" href="/consulta-integrada.html" hidden>Ver historial y perfil</a></section>
+    <section class="panel selector"><label>Buscar cliente <input type="search" id="buscar-cliente" maxlength="120" placeholder="ID, nombre o correo"></label><label>Cliente<select id="cliente"></select></label><a id="ver-integrado" class="boton" href="/consulta-integrada.html" hidden>Ver historial y perfil</a></section>
+    <p class="secundario" id="resultados-busqueda" role="status"></p>
     <p class="estado" role="status" id="estado">Cargando clientes…</p>
     <div class="columnas fuentes" id="perfil" hidden>
       <section class="panel" aria-labelledby="comentarios-titulo">
         <header class="panel-cabecera"><h2 id="comentarios-titulo">Comentarios del cliente</h2></header>
         <div class="perfil-cuerpo" id="comentarios"></div>
+        <nav class="acciones perfil-cuerpo" id="paginacion-comentarios" aria-label="Páginas de comentarios" hidden></nav>
+        <form id="registrar-comentario" class="perfil-cuerpo">
+          <label>Comentario recibido <textarea name="texto" rows="3" maxlength="1000" required></textarea></label>
+          <button class="primario" type="submit">Registrar comentario</button>
+        </form>
       </section>
       <section class="panel" aria-labelledby="preferencias-titulo">
         <header class="panel-cabecera"><h2 id="preferencias-titulo">Preferencias</h2></header>
         <div class="perfil-cuerpo">
           <dl id="preferencias" class="datos" hidden></dl>
           <p id="preferencias-vacio" class="vacio" hidden>Aún no hay preferencias registradas.</p>
+          <form id="guardar-preferencias">
+            <label>Idioma <input name="idioma" maxlength="20" required></label>
+            <label>Método de pago <input name="metodoPago" maxlength="40" required></label>
+            <label>Notificaciones <select name="notificaciones" required>
+              <option value="">Selecciona una opción</option><option value="true">Sí</option><option value="false">No</option>
+            </select></label>
+            <button class="primario" type="submit">Guardar preferencias</button>
+          </form>
         </div>
       </section>
     </div>

@@ -67,4 +67,4 @@ if (!$proceso) {
         ConvertTo-Json | Set-Content -LiteralPath $archivoProceso
 }
 
-& (Join-Path $PSScriptRoot 'Preparar-Bases.ps1') -Entorno $entorno -Salida (Join-Path $root '.env.runtime.local') -PostgresBin $PostgresBin
+& (Join-Path $PSScriptRoot 'Preparar-Bases.ps1') -Entorno $entorno -Salida (Join-Path $root '.env.runtime.local') -PostgresBin $PostgresBin -HttpLocal

@@ -5,7 +5,7 @@ const enlaces = [
   { ruta: '/clientes.html', etiqueta: 'Clientes', icono: 'M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 3 18.5V20m6.5-9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-7.5a4 4 0 0 1 0 7.7m2 3.1a4.5 4.5 0 0 1 3.5 4.4V20' },
   { ruta: '/productos.html', etiqueta: 'Productos', icono: 'M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5m8-4.5-8 4.5m0 0V21m-4-11 8-4.5' },
   { ruta: '/pedidos.html', etiqueta: 'Pedidos', icono: 'M5 4h14v17l-7-4-7 4V4Zm4 5h6m-6 4h6' },
-  { ruta: '/feedback.html', etiqueta: 'Comentarios', icono: 'M4 5h16v12H9l-5 4V5Zm4 4h8m-8 4h5' },
+  { ruta: '/feedback.html', etiqueta: 'Comentarios y preferencias', icono: 'M4 5h16v12H9l-5 4V5Zm4 4h8m-8 4h5' },
   { ruta: '/consulta-integrada.html', etiqueta: 'Consultas y reportes', icono: 'M4 19V5m0 14h17M8 15l3-4 3 2 5-7' }
 ];
 

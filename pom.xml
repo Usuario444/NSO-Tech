@@ -15,6 +15,7 @@
     <name>Comercio híbrido BD2</name>
     <properties>
         <java.version>21</java.version>
+        <nso.build.directory>target</nso.build.directory>
     </properties>
     <dependencies>
         <dependency>
@@ -49,7 +50,15 @@
         </dependency>
     </dependencies>
     <build>
+        <directory>${nso.build.directory}</directory>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>"-javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar"</argLine>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
