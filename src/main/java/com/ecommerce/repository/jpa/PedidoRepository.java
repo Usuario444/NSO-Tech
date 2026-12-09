@@ -1,18 +1,22 @@
 package com.ecommerce.repository.jpa;
 
 import com.ecommerce.model.entity.Pedido;
-import java.util.List;
+import com.ecommerce.model.dto.ActividadPedidoDTO;
+import java.math.BigDecimal;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Modifying;
-import org.springframework.data.repository.query.Param;
 import org.springframework.data.jpa.repository.Query;
 
 public interface PedidoRepository extends JpaRepository<Pedido, Integer> {
-    List<Pedido> findAllByOrderByFechaPedidoDescIdPedidoDesc();
-    List<Pedido> findByIdClienteOrderByFechaPedidoDescIdPedidoDesc(Integer idCliente);
-    boolean existsByIdPedidoAndIdCliente(Integer idPedido, Integer idCliente);
+    @Query("select new com.ecommerce.model.dto.ActividadPedidoDTO(p.idPedido, p.idCliente, p.fechaPedido, p.total) from Pedido p")
+    Page<ActividadPedidoDTO> actividad(Pageable pagina);
 
-    @Modifying
-    @Query("delete from Pedido p where p.idCliente = :idCliente")
-    void eliminarPorCliente(@Param("idCliente") Integer idCliente);
+    Page<Pedido> findByIdCliente(Integer idCliente, Pageable pagina);
+
+    @Query("select sum(p.total) from Pedido p")
+    BigDecimal sumarImportes();
+
+    @Query("select sum(p.total) from Pedido p where p.idCliente = :idCliente")
+    BigDecimal sumarImportes(Integer idCliente);
 }

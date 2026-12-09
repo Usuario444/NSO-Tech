@@ -2,7 +2,13 @@
 /.local/
 /.env*
 !/.env.cloud.example
-!/.env.runtime.cloud.example
 /.idea/
 /.vscode/
 *.iml
+**/__pycache__/
+*.pyc
+/docs/
+/output/
+*.pdf
+/PRODUCT.md
+/DESIGN.md

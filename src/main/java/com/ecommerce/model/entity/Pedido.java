@@ -29,12 +29,6 @@ public class Pedido {
     protected Pedido() {
     }
 
-    public Pedido(Integer idCliente, LocalDate fechaPedido, BigDecimal total) {
-        this.idCliente = idCliente;
-        this.fechaPedido = fechaPedido;
-        this.total = total;
-    }
-
     public Integer getIdPedido() {
         return idPedido;
     }

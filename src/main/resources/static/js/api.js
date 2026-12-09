@@ -48,12 +48,11 @@ export async function acceso(ruta, opciones = {}) {
     throw new Error('No pudimos conectar. Revisa tu conexión e inténtalo de nuevo.');
   }
   if (respuesta.status === 401 || (respuesta.redirected && respuesta.url.includes('/login.html'))) {
-    window.location.assign(location.pathname.startsWith('/portal/') ? '/portal/ingresar.html' : '/login.html');
+    window.location.assign('/login.html');
     throw new Error('Inicia sesión nuevamente para continuar.');
   }
   const cuerpo = respuesta.headers.get('Content-Type')?.includes('json') ? await respuesta.json() : null;
   if (!respuesta.ok) {
-    const detalle = typeof cuerpo?.detail === 'string' ? cuerpo.detail.toLocaleLowerCase('es-PE') : '';
     const erroresFormulario = Array.isArray(cuerpo?.campos) ? cuerpo.campos.join(' ') : '';
     const mensaje = respuesta.status === 400
       ? erroresFormulario || 'Revisa los datos e inténtalo de nuevo.'
@@ -61,16 +60,16 @@ export async function acceso(ruta, opciones = {}) {
         ? 'No pudimos validar tu sesión. Recarga la página e inténtalo de nuevo.'
         : respuesta.status === 404
           ? 'No encontramos esa información. Actualiza la página e inténtalo de nuevo.'
-          : respuesta.status === 409 && detalle.includes('correo')
-            ? 'Ese correo ya está registrado. Prueba con otro.'
-            : respuesta.status === 409 && detalle.includes('ya tiene acceso')
-              ? 'Este cliente ya tiene acceso al portal.'
+          : respuesta.status === 409 && cuerpo?.codigo === 'RESPALDO_EN_CURSO'
+            ? 'Hay un respaldo en curso. Espera a que termine y vuelve a guardar.'
             : respuesta.status === 409
               ? 'No se pudo guardar porque esa información ya existe o tiene elementos asociados.'
               : respuesta.status >= 500
                 ? 'Ocurrió un problema. Inténtalo de nuevo más tarde.'
                 : 'No se pudo completar la acción. Inténtalo de nuevo.';
-    throw new Error(mensaje);
+    const error = new Error(mensaje);
+    error.estado = respuesta.status;
+    throw error;
   }
   return cuerpo;
 }
@@ -94,9 +93,7 @@ export function seleccionarCliente(campo, clientes, id) {
 }
 
 export function comentario(item) {
-  const tema = item.idPedido == null ? 'Comentario general' : 'Pedido #' + item.idPedido;
   return nodo('article', { class: 'comentario' },
-    nodo('strong', { class: 'comentario-tema' }, tema),
     nodo('time', { datetime: item.fecha }, fechaHora(item.fecha)), nodo('p', {}, item.texto));
 }
 
@@ -109,17 +106,34 @@ export function datosPreferencias(preferencias) {
   ];
 }
 
+function flechaDetalle() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'detalle-flecha');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'm9 6 6 6-6 6');
+  svg.append(path);
+  return svg;
+}
+
 export function detallePedido(pedido, contexto = '') {
   const etiquetas = ['Producto', 'Cant.', 'Precio', 'Subtotal'];
   const filas = pedido.detalles.map((item) => nodo('tr', {},
     nodo('td', {}, item.producto), nodo('td', { class: 'numero' }, String(item.cantidad)),
     nodo('td', { class: 'numero' }, moneda(item.precioUnitario)), nodo('td', { class: 'numero' }, moneda(item.subtotal))));
   return nodo('details', {},
-    nodo('summary', {}, 'Pedido #' + pedido.idPedido + ' · ' + fecha(pedido.fechaPedido),
-      nodo('strong', { class: 'numero' }, moneda(pedido.total)),
-      contexto ? nodo('span', { class: 'secundario' }, contexto) : ''),
+    nodo('summary', {},
+      nodo('span', { class: 'detalle-resumen' },
+        flechaDetalle(),
+        nodo('span', { class: 'detalle-titulo' },
+          'Pedido #' + pedido.idPedido + ' · ' + fecha(pedido.fechaPedido),
+          contexto ? nodo('span', { class: 'secundario' }, contexto) : '')),
+      nodo('strong', { class: 'numero' }, moneda(pedido.total))),
     nodo('div', { class: 'tabla-scroll' }, nodo('table', {},
-      nodo('thead', {}, nodo('tr', {}, ...etiquetas.map((titulo) => nodo('th', { scope: 'col' }, titulo)))),
+      nodo('thead', {}, nodo('tr', {}, ...etiquetas.map((titulo, indice) =>
+        nodo('th', indice > 0 ? { scope: 'col', class: 'numero' } : { scope: 'col' }, titulo)))),
       nodo('tbody', {}, ...filas))));
 }
 

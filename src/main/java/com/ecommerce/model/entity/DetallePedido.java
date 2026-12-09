@@ -34,14 +34,6 @@ public class DetallePedido {
     protected DetallePedido() {
     }
 
-    public DetallePedido(Integer idPedido, Integer idProducto, Integer cantidad, BigDecimal precioUnitario, BigDecimal subtotal) {
-        this.idPedido = idPedido;
-        this.idProducto = idProducto;
-        this.cantidad = cantidad;
-        this.precioUnitario = precioUnitario;
-        this.subtotal = subtotal;
-    }
-
     public Integer getIdDetalle() {
         return idDetalle;
     }

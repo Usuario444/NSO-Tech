@@ -21,6 +21,10 @@ public class ProductoService {
         return productos.findAllByOrderByNombreAscIdProductoAsc().stream().map(ProductoDTO::desde).toList();
     }
 
+    public long contar() {
+        return productos.count();
+    }
+
     @Transactional
     public ProductoDTO crear(ProductoDTO.Solicitud solicitud) {
         return ProductoDTO.desde(productos.save(new Producto(solicitud.nombre().strip(), solicitud.precio())));

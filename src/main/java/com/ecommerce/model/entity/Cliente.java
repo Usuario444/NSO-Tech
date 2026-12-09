@@ -31,19 +31,6 @@ public class Cliente {
     protected Cliente() {
     }
 
-    public Cliente(String nombre, String email, String telefono, LocalDate fechaRegistro) {
-        this.nombre = nombre;
-        this.email = email;
-        this.telefono = telefono;
-        this.fechaRegistro = fechaRegistro;
-    }
-
-    public void actualizar(String nombre, String email, String telefono) {
-        this.nombre = nombre;
-        this.email = email;
-        this.telefono = telefono;
-    }
-
     public Integer getIdCliente() {
         return idCliente;
     }

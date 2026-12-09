@@ -17,36 +17,21 @@
       <button id="salir" type="button" class="salir">Cerrar sesión</button>
     </aside>
     <main id="contenido">
-      <header class="encabezado">
-        <div><h1>Pedidos</h1><p>Registra una compra y revisa su historial.</p></div>
-        <a class="boton" href="/productos.html">Administrar productos</a>
-      </header>
+      <header class="encabezado"><h1>Pedidos</h1></header>
+      <form id="filtros" class="panel selector">
+        <label>ID del cliente <input id="id-cliente" type="number" min="1" max="2147483647" placeholder="Todos los clientes"></label>
+        <button class="primario" type="submit">Filtrar</button>
+      </form>
       <p class="estado" role="status" id="estado">Cargando pedidos…</p>
-      <div class="columnas columnas-pedidos">
-        <section class="panel formulario" aria-labelledby="pedido-titulo">
-          <h2 id="pedido-titulo">Registrar pedido</h2>
-          <form id="pedido-form">
-            <div>
-              <label>Buscar cliente
-                <input id="buscar-cliente" type="search" placeholder="Nombre o correo" autocomplete="off"
-                    aria-controls="cliente" disabled>
-              </label>
-              <label>Cliente<select name="idCliente" id="cliente" aria-describedby="coincidencias-clientes" required></select></label>
-              <p class="ayuda" id="coincidencias-clientes" role="status"></p>
-            </div>
-            <fieldset><legend>Productos de la compra</legend><div id="lineas"></div></fieldset>
-            <button id="agregar-linea" type="button">Agregar producto</button>
-            <p class="total"><span>Total estimado</span><output id="estimado">S/ 0.00</output></p>
-            <p class="vacio" id="pedido-ayuda" hidden></p>
-            <button class="primario" type="submit">Guardar pedido</button>
-          </form>
-        </section>
-        <section class="panel" aria-labelledby="historial">
-          <header class="panel-cabecera"><h2 id="historial">Historial</h2></header>
-          <div class="lista" id="pedidos"></div>
-          <p class="vacio" id="pedidos-vacio" hidden>Aún no hay pedidos.</p>
-        </section>
-      </div>
+      <section class="panel" aria-labelledby="historial">
+        <header class="panel-cabecera"><h2 id="historial">Historial de pedidos</h2></header>
+        <div class="lista" id="pedidos"></div>
+        <nav class="acciones perfil-cuerpo" id="paginacion" aria-label="Paginación" hidden>
+          <button type="button" id="anterior">Anterior</button>
+          <span id="pagina-actual" aria-live="polite"></span>
+          <button type="button" id="siguiente">Siguiente</button>
+        </nav>
+      </section>
     </main>
   </div>
 </body>
