@@ -12,3 +12,8 @@
 *.pdf
 /PRODUCT.md
 /DESIGN.md
+/scripts/Local.ps1
+/scripts/Probar.ps1
+/scripts/cargar_datos_sinteticos.py
+/scripts/requirements-datos.txt
+/scripts/test_cargar_datos_sinteticos.py
